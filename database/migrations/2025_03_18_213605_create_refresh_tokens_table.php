@@ -15,9 +15,10 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id')->index();
             $table->string('token_hash', 64)->unique();
-            $table->string('user_agent');
+            $table->string('user_agent', 400);
             $table->ipAddress('ip_address');
             $table->timestamp('expiration_in', 0)->nullable();
+            $table->enum('expiration_type', ['SHORT', 'LONG'])->default('SHORT');
             $table->softDeletes();
             $table->timestamps();
             $table->charset = 'utf8mb4';

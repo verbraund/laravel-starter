@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id')->index();
             $table->string('ip_address', 45);
-            $table->string('user_agent')->nullable();
+            $table->string('user_agent', 400)->nullable();
             $table->boolean('is_success');
-            $table->string('failure_reason')->nullable();
+            $table->enum('failure_reason', ['NONE', 'INCORRECT_PASSWORD', 'UNVERIFIED_EMAIL', 'DEACTIVATED_USER', 'OTHER'])->default('NONE');
             $table->timestamp('attempted_at');
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

@@ -3,7 +3,6 @@
 
 namespace App\Models\Admin;
 
-
 use App\Models\Access\Resource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;

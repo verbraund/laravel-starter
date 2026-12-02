@@ -2,6 +2,7 @@
 
 namespace App\Models\Auth;
 
+use App\Enums\Auth\TokenType;
 use App\Models\User\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -12,7 +13,8 @@ class AccessToken extends Model
 
     protected $fillable = [
         'user_id',
-        'token',
+        'type',
+        'identifier',
         'signature',
         'user_agent',
         'ip_address',
@@ -22,6 +24,7 @@ class AccessToken extends Model
     protected function casts(): array
     {
         return [
+            'type' => TokenType::class,
             'expiration_in' => 'datetime'
         ];
     }

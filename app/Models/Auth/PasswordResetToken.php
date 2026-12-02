@@ -3,7 +3,7 @@
 namespace App\Models\Auth;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\User;
+use App\Models\User\User;
 
 class PasswordResetToken extends Model
 {

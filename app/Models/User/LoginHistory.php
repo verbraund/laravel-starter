@@ -2,12 +2,13 @@
 
 namespace App\Models\User;
 
-use App\Models\User\User;
+use App\Enums\LoginFailureReason;
 use Illuminate\Database\Eloquent\Model;
 
 class LoginHistory extends Model
 {
     protected $table = 'user_login_history';
+    public $timestamps = false;
 
     protected $fillable = [
         'user_id',
@@ -22,6 +23,7 @@ class LoginHistory extends Model
     {
         return [
             'is_success' => 'boolean',
+            'failure_reason' => LoginFailureReason::class,
             'attempted_at' => 'datetime'
         ];
     }

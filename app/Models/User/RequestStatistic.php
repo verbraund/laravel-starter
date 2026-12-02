@@ -2,8 +2,7 @@
 
 namespace App\Models\User;
 
-use App\Models\Auth\RefreshToken;
-use App\Models\User;
+use App\Models\Auth\AccessToken;
 use Illuminate\Database\Eloquent\Model;
 
 class RequestStatistic extends Model
@@ -16,9 +15,9 @@ class RequestStatistic extends Model
         'response_status',
     ];
 
-    public function refresh_token()
+    public function access_token()
     {
-        return $this->belongsTo(RefreshToken::class,'refresh_token_id');
+        return $this->belongsTo(AccessToken::class,'access_token_id');
     }
 
     public function user()

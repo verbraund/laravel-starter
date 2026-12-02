@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('user_request_statistics', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id')->index();
-            $table->unsignedBigInteger('refresh_token_id')->index();
+            $table->unsignedBigInteger('access_token_id')->index();
             $table->unsignedBigInteger('method')->index();
             $table->unsignedBigInteger('url')->index();
             $table->unsignedSmallInteger('response_status')->index();
+            $table->decimal('duration', 3, 3)->index();
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users');

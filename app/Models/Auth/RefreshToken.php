@@ -2,6 +2,7 @@
 
 namespace App\Models\Auth;
 
+use App\Enums\Auth\RefreshTokenExpirationType;
 use App\Models\User\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -12,16 +13,18 @@ class RefreshToken extends Model
 
     protected $fillable = [
         'user_id',
-        'token',
+        'token_hash',
         'user_agent',
         'ip_address',
         'expiration_in',
+        'expiration_type'
     ];
 
     protected function casts()
     {
         return [
-            'expiration_in' => 'datetime'
+            'expiration_in' => 'datetime',
+            'expiration_type' => RefreshTokenExpirationType::class
         ];
     }
 

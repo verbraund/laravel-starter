@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('access_tokens', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id')->index();
+            $table->enum('type', ['admin', 'basic']);
+            $table->uuid('identifier')->unique();
             $table->string('signature', 64)->unique();
-            $table->string('user_agent');
+            $table->string('user_agent', 400);
             $table->ipAddress('ip_address');
             $table->timestamp('expiration_in', 0)->nullable();
             $table->softDeletes();

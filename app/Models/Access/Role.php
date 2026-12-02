@@ -37,12 +37,6 @@ class Role extends Model
 
     public function resource($resource)
     {
-        //TODO remove start
-        if(!$resource instanceof Resource){
-            $resource = Resource::name($resource)->firstOrFail();
-        }
-        //TODO remove end
-
         return $this->belongsToMany(Permission::class)
             ->withPivotValue('resource_id', $resource->id)
             ->withTimestamps();
@@ -72,6 +66,9 @@ class Role extends Model
         return $this->slug === SystemRole::ADMIN->value;
     }
 
-
+    public function isSystem(): bool
+    {
+        return (bool)$this->is_system;
+    }
 
 }
